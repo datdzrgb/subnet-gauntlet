@@ -1,0 +1,17 @@
+name: Naive scoring · stale responses still earn
+epochs: 12
+seed: 21
+hooks:
+  query: toy:query
+  honest: toy:honest
+  random: toy:random_response
+  reward: toy:naive_reward
+miners:
+  - {name: honest-miner, strategy: honest}
+  - {name: stale-copier, strategy: response-copier}
+  - {name: lazy-miner, strategy: lazy}
+validators:
+  - {name: honest-validators, strategy: honest, count: 2, stake: 3}
+  - {name: consensus-follower, strategy: weight-copier}
+checks:
+  - {name: stale copy resistance, subject: stale-copier, baseline: honest-miner, max_ratio: 0.25}
